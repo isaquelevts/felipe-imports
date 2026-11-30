@@ -1,0 +1,349 @@
+@import "tailwindcss";
+
+/* Felipe Imports — visual chapado: preto, off-white e verde-limão como destaque.
+   Sem degradê, sem brilho; bordas finas e muito respiro. */
+:root {
+  --bg: #f4f3ef;
+  --card: #ffffff;
+  --ink: #121314;
+  --ink-2: #2a2b2e;
+  --mute: #6d6c68;
+  --line: #e3e1db;
+  --lime: #c8f04a;
+  --lime-dark: #9cc21f;
+  --wa: #1e9e55;
+  --wa-dark: #17844625;
+  --red: #c8372d;
+  --amber: #b97800;
+  --blue: #2a78d6;
+  --aqua: #1baf7a;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-lime: var(--lime);
+  --color-lime-dark: var(--lime-dark);
+  --color-wa: var(--wa);
+  --color-red: var(--red);
+  --color-amber: var(--amber);
+  --color-blue: var(--blue);
+  --color-aqua: var(--aqua);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  letter-spacing: -0.02em;
+}
+
+@layer components {
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.7rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+.btn-ink { background: var(--ink); color: #fff; }
+.btn-ink:hover { background: #000; }
+.btn-lime { background: var(--lime); color: var(--ink); }
+.btn-lime:hover { background: #b9e33a; }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-wa:hover { background: #178446; }
+.btn-line { border: 1px solid var(--line); background: var(--card); }
+.btn-line:hover { border-color: var(--ink); }
+.btn-sm { padding: 0.45rem 0.9rem; font-size: 0.85rem; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.95rem;
+  outline: none;
+}
+.input:focus { border-color: var(--ink); }
+
+.label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--mute);
+  margin-bottom: 0.3rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+}
+
+.tabela th {
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.tabela td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+.tabela tr:last-child td { border-bottom: 0; }
+.tabela tbody tr:hover { background: #faf9f6; }
+
+.num { font-variant-numeric: tabular-nums; }
+
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* ───────── Loja (site público) — tema escuro no estilo "Oxygen Supply":
+   preto quase puro, cards grafite com borda fina, pílulas, botão branco.
+   Fica escopado em .loja para não mexer no painel (que continua claro). */
+@theme inline {
+  --color-l-bg: #050505;
+  --color-l-card: #0e0e0f;
+  --color-l-card-2: #151516;
+  --color-l-line: #1f1f21;
+  --color-l-line-2: #2a2a2d;
+  --color-l-text: #f4f4f5;
+  --color-l-mute: #8c8c92;
+  --color-l-green: #7be36a;
+  --color-l-green-bg: #12300f;
+  --color-l-wa: #25d366;
+  --font-loja: var(--font-loja);
+}
+
+.loja {
+  background: #050505;
+  color: #f4f4f5;
+  font-family: var(--font-loja), system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.loja ::selection { background: #f4f4f5; color: #050505; }
+
+.loja .titulo { font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; }
+
+/* céu de pontinhos no topo, como na referência (sem brilho/degradê de cor) */
+.loja .ceu {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #ffffff55 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 62%, #ffffff33 50%, transparent 51%),
+    radial-gradient(1px 1px at 44% 30%, #ffffff44 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 12%, #ffffff55 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 48%, #ffffff33 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 22%, #ffffff44 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 74%, #ffffff33 50%, transparent 51%),
+    radial-gradient(1px 1px at 54% 80%, #ffffff22 50%, transparent 51%),
+    radial-gradient(1px 1px at 86% 84%, #ffffff33 50%, transparent 51%);
+  background-size: 420px 300px;
+}
+
+@layer components {
+  .l-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    border-radius: 999px; padding: .72rem 1.3rem; font-weight: 600; font-size: .95rem;
+    white-space: nowrap; transition: background .15s, color .15s, border-color .15s, transform .15s;
+  }
+  .l-btn:active { transform: scale(.98); }
+  .l-btn-branco { background: #f4f4f5; color: #050505; }
+  .l-btn-branco:hover { background: #fff; }
+  .l-btn-escuro { background: #151516; color: #f4f4f5; border: 1px solid #2a2a2d; }
+  .l-btn-escuro:hover { border-color: #55555b; }
+  .l-btn-wa { background: #25d366; color: #04210f; }
+  .l-btn-wa:hover { background: #3ee07a; }
+  .l-btn-sm { padding: .45rem .95rem; font-size: .85rem; }
+
+  .l-card { background: #0e0e0f; border: 1px solid #1f1f21; border-radius: 1.25rem; }
+
+  .l-pill {
+    display: inline-flex; align-items: center; gap: .4rem;
+    border-radius: 999px; padding: .45rem .95rem; font-size: .875rem; font-weight: 500;
+    background: #111112; border: 1px solid #1f1f21; color: #d6d6da; white-space: nowrap;
+  }
+  a.l-pill:hover, button.l-pill:hover { border-color: #3a3a3e; color: #fff; }
+  .l-pill-ativa { background: #f4f4f5; color: #050505; border-color: #f4f4f5; }
+  a.l-pill-ativa:hover, button.l-pill-ativa:hover { color: #050505; }
+
+  .l-tag {
+    display: inline-flex; align-items: center; gap: .3rem; border-radius: 999px;
+    padding: .2rem .6rem; font-size: .72rem; font-weight: 600; line-height: 1.35;
+    background: #1a1a1c; color: #d6d6da;
+  }
+  .l-tag-verde { background: #12300f; color: #7be36a; }
+  .l-tag-ambar { background: #2e2208; color: #f2c05b; }
+  .l-tag-azul { background: #0f2033; color: #7fb6f0; }
+
+  .l-input {
+    width: 100%; background: #0e0e0f; border: 1px solid #1f1f21; color: #f4f4f5;
+    border-radius: 999px; padding: .75rem 1.1rem; font-size: .95rem; outline: none;
+  }
+  .l-input::placeholder { color: #6b6b70; }
+  .l-input:focus { border-color: #4a4a4f; }
+}
+
+/* fundo da página escuro também fora do wrapper (overscroll) */
+html:has(.loja), body:has(.loja) { background: #050505; }
+
+/* ───────── Loja v2 (site público) — estilo "Uncover": cinza #F2F2F2 com blocos brancos,
+   cantos retos, sem sombra, Geist peso 400 e vermelho da marca #C3323E só nos destaques. ───────── */
+@theme inline {
+  --color-u-bg: var(--u-bg);
+  --color-u-card: var(--u-card);
+  --color-u-ink: var(--u-ink);
+  --color-u-ink-2: var(--u-ink-2);
+  --color-u-mute: var(--u-mute);
+  --color-u-mute-2: var(--u-mute-2);
+  --color-u-line: var(--u-line);
+  --color-u-acc: var(--u-acc);
+  --color-u-inv: var(--u-inv);
+  --color-u-ph: var(--u-ph);
+  --color-u-nav: var(--u-nav);
+}
+
+/* paleta clara (padrão) */
+.uc {
+  --u-bg: #f2f2f2; --u-card: #ffffff; --u-ink: #1c1c1c; --u-ink-2: #161616;
+  --u-mute: #737373; --u-mute-2: #545454; --u-line: #eeeeee; --u-acc: #c3323e;
+  --u-inv: #ffffff; --u-ph: #fafafa; --u-ph-line: #d4d4d4; --u-ph-txt: #a3a3a3;
+  --u-nav: rgb(255 255 255 / .6); --u-hint: #9a9a9a;
+  color-scheme: light;
+}
+/* modo noturno — cinzas do modo escuro da Apple */
+html[data-tema="escuro"] .uc {
+  --u-bg: #000000; --u-card: #1c1c1e; --u-ink: #f5f5f7; --u-ink-2: #f5f5f7;
+  --u-mute: #98989d; --u-mute-2: #aeaeb2; --u-line: #2c2c2e; --u-acc: #db4652;
+  --u-inv: #000000; --u-ph: #232325; --u-ph-line: #3a3a3c; --u-ph-txt: #6e6e73;
+  --u-nav: rgb(0 0 0 / .6); --u-hint: #6e6e73;
+  color-scheme: dark;
+}
+
+.uc {
+  background: var(--u-bg);
+  color: var(--u-ink);
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color .3s, color .3s;
+}
+html:has(.uc), body:has(.uc) { background: #f2f2f2; }
+html[data-tema="escuro"]:has(.uc), html[data-tema="escuro"] body:has(.uc) { background: #000; }
+/* cantos no padrão Apple: arredondamento contínuo (squircle) onde o navegador suporta */
+.uc { --r-lg: 22px; --r-md: 16px; --r-sm: 12px; --r-xs: 8px; }
+@supports (corner-shape: squircle) {
+  .uc { --r-lg: 30px; --r-md: 22px; --r-sm: 16px; --r-xs: 11px; }
+  .uc .bg-u-card, .uc .u-input, .uc .u-ph, .uc [class*="rounded-["] { corner-shape: squircle; }
+}
+.uc ::selection { background: var(--u-acc); color: #fff; }
+.uc b, .uc strong { font-weight: 400; color: var(--u-ink); }
+
+@layer components {
+.uc .bg-u-card:not(footer) { border-radius: var(--r-lg); overflow: hidden; }
+.uc .u-h1 { font-size: 36px; line-height: 1; letter-spacing: -0.02em; }
+.uc .u-h2 { font-size: 30px; line-height: 1; letter-spacing: -0.02em; }
+@media (min-width: 810px) { .uc .u-h1 { font-size: 44px; } .uc .u-h2 { font-size: 36px; } }
+@media (min-width: 1200px) { .uc .u-h1 { font-size: 52px; } .uc .u-h2 { font-size: 42px; } }
+.uc .u-h4 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
+.uc .u-h5 { font-size: 18px; line-height: 1.2; letter-spacing: -0.02em; }
+.uc .u-sm { font-size: 14px; line-height: 1.5; letter-spacing: -0.02em; }
+
+.uc .u-sec { padding: 50px 12px; }
+@media (min-width: 810px) { .uc .u-sec { padding: 72px 40px; } }
+@media (min-width: 1200px) { .uc .u-sec { padding: 80px 64px; } }
+.uc .u-wrap { max-width: 1280px; margin-inline: auto; width: 100%; }
+
+.uc .u-chip { border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; background: var(--u-card); padding: 6px 12px; color: var(--u-mute); font-size: 14px; line-height: 1.3; }
+
+
+/* botão com o preenchimento vermelho que entra da esquerda */
+.uc .u-btn {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 16px; font-size: 15px; line-height: 1.3; white-space: nowrap;
+  background: var(--u-card); color: var(--u-ink); transition: color .3s, background-color .3s;
+}
+.uc .u-btn::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 0; background: var(--u-acc); z-index: -1; transition: width .35s cubic-bezier(.4,0,.2,1); }
+.uc .u-btn:hover::before { width: 100%; }
+.uc .u-btn:hover { color: #fff; }
+.uc .u-btn-dark { background: var(--u-ink); color: var(--u-inv); }
+.uc .u-btn-sm { padding: 7px 12px; font-size: 14px; }
+
+.uc .u-pill { border-radius: 999px; background: var(--u-card); padding: 8px; border: .5px solid var(--u-bg); font-size: 16px; line-height: 1.3; transition: opacity .2s; }
+.uc .u-pill:hover { opacity: .6; }
+.uc .u-pill-sm { padding: 6px 13px; font-size: 14px; }
+
+.uc .u-tab { border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; background: var(--u-card); padding: 7px 14px; font-size: 14px; line-height: 1.5; color: var(--u-ink); white-space: nowrap; transition: background .2s, color .2s; }
+.uc .u-tab:hover { color: var(--u-acc); }
+.uc .u-tab[data-on="true"] { background: var(--u-ink); color: var(--u-inv); }
+
+.uc .u-input { border-radius: var(--r-sm); width: 100%; background: var(--u-bg); padding: 10px 14px; font-size: 14px; outline: none; color: var(--u-ink); border: 1px solid transparent; }
+.uc .u-input:focus { border-color: var(--u-ink); }
+.uc .u-input::placeholder { color: var(--u-hint); }
+
+/* espaço reservado para imagem — trocar depois pela foto real */
+.uc .u-ph {
+  position: relative; display: grid; place-items: center; width: 100%; height: 100%;
+  background: var(--u-ph); border: 1px dashed var(--u-ph-line); color: var(--u-ph-txt); text-align: center;
+  font-size: 12px; line-height: 1.35; padding: 12px;
+}
+
+.uc .u-card-img { transition: transform .5s cubic-bezier(.4,0,.2,1); }
+.uc .u-card:hover .u-card-img { transform: scale(1.04); }
+
+/* entrada ao rolar */
+.uc .u-rv { opacity: .001; transform: translateY(10px); transition: opacity .7s ease, transform .7s ease; }
+.uc .u-rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .uc .u-rv { opacity: 1; transform: none; transition: none; } }
+
+@keyframes u-esq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes u-dir { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.uc .u-marq { display: flex; width: max-content; animation: u-esq 40s linear infinite; }
+.uc .u-marq-dir { animation-name: u-dir; }
+.uc .u-marq-lento { animation-duration: 70s; }
+.uc .u-marq-pausa:hover .u-marq { animation-play-state: paused; }
+}
